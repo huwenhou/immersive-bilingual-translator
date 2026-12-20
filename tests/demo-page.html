@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>译境 · 本地双语测试页 (Immersive Bilingual Test Page)</title>
+  <style>
+    body {
+      max-width: 780px;
+      margin: 40px auto;
+      padding: 0 24px 80px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
+      color: #1e293b;
+      line-height: 1.75;
+    }
+    nav {
+      display: flex;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #e2e8f0;
+      margin-bottom: 28px;
+      font-size: 14px;
+    }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 16px;
+      border-radius: 10px;
+      overflow-x: auto;
+    }
+    code {
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+    }
+    blockquote {
+      border-left: 4px solid #cbd5e1;
+      margin: 20px 0;
+      padding: 4px 16px;
+      color: #475569;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+    }
+    th, td {
+      border: 1px solid #e2e8f0;
+      padding: 10px 12px;
+      text-align: left;
+    }
+    th {
+      background: #f8fafc;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Docs</a>
+    <a href="#">Pricing</a>
+    <a href="#">Blog</a>
+  </nav>
+
+  <article>
+    <h1>Designing Fast, Non-Intrusive Bilingual Web Readers</h1>
+
+    <p>
+      Reading technical articles across languages is much smoother when the translated text appears
+      directly below each paragraph instead of replacing the original prose.
+    </p>
+
+    <p>
+      For developer documentation, inline expressions such as <code>IntersectionObserver</code> and
+      <code>MutationObserver</code> should remain intact while the surrounding sentence is translated naturally.
+    </p>
+
+    <pre><code>// Code blocks should NEVER be translated
+function greet(name) {
+  return `Hello, ${name}!`;
+}</code></pre>
+
+    <h2>Nested Lists &amp; Structural Precision</h2>
+    <ul>
+      <li>
+        Parent item explaining viewport-first lazy loading for long articles.
+        <ul>
+          <li>Child item verifying that the parent translation appears right before this nested list.</li>
+          <li>Second child item testing smooth bilingual indentation.</li>
+        </ul>
+      </li>
+      <li>Second top-level list item with a <a href="#demo">clickable link</a> inside the sentence.</li>
+    </ul>
+
+    <blockquote>
+      <p>Good software respects the reader's focus and stays completely out of the way until invited.</p>
+    </blockquote>
+
+    <h2>中译英测试区块</h2>
+    <p>
+      在「智能中英互译」模式下，本段中文内容会自动翻译为地道英文，而上方的英文段落则会翻译为自然流畅的简体中文。
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Viewport Lazy Loading</td>
+          <td>Translates paragraphs around your current scroll position first to minimize latency.</td>
+        </tr>
+        <tr>
+          <td>Hover Hotkey</td>
+          <td>Press Alt while hovering over any single paragraph to translate just that block.</td>
+        </tr>
+      </tbody>
+    </table>
+  </article>
+</body>
+</html>

@@ -1,0 +1,72 @@
+{
+  "manifest_version": 3,
+  "name": "译境 · 沉浸式双语翻译",
+  "version": "1.0.0",
+  "description": "类沉浸式翻译风格的网页中英双语对照翻译插件，支持 Google 免费翻译、AI 大模型与 DeepL，具备视口懒加载、6种双语排版样式、划词查译与悬停单段翻译。",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "译境 · 沉浸式双语翻译 (Alt+A)",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_page": "src/options/options.html",
+  "background": {
+    "service_worker": "src/background/service-worker.js",
+    "type": "module"
+  },
+  "permissions": [
+    "storage",
+    "activeTab",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "https://translate.googleapis.com/*",
+    "https://*/*",
+    "http://*/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "css": [
+        "src/content/content.css"
+      ],
+      "js": [
+        "src/content/defaults.js",
+        "src/shared/lang-detect.js",
+        "src/content/dom-extractor.js",
+        "src/content/ui-widgets.js",
+        "src/content/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "toggle-translate": {
+      "suggested_key": {
+        "default": "Alt+A",
+        "mac": "Alt+A"
+      },
+      "description": "切换当前网页沉浸式双语翻译"
+    },
+    "toggle-display-mode": {
+      "suggested_key": {
+        "default": "Alt+S",
+        "mac": "Alt+S"
+      },
+      "description": "切换双语对照 / 仅显示译文模式"
+    }
+  }
+}

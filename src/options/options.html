@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>译境 · 沉浸式双语翻译设置</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">译</div>
+        <div>
+          <h1>译境</h1>
+          <p>沉浸式双语翻译</p>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a href="#sec-engine" class="nav-item active">翻译引擎与 API</a>
+        <a href="#sec-style" class="nav-item">双语排版与样式</a>
+        <a href="#sec-interaction" class="nav-item">交互与快捷键</a>
+        <a href="#sec-domains" class="nav-item">网站规则管理</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="tip-box">
+          <strong>效率小技巧</strong>
+          <p>任意页面按 <kbd>Alt+A</kbd> 切换全文翻译，按 <kbd>Alt+S</kbd> 切换双语/仅译文；鼠标悬停段落单按 <kbd>Alt</kbd> 可翻译单段。</p>
+        </div>
+      </div>
+    </aside>
+
+    <main class="content">
+      <div class="top-bar">
+        <div>
+          <h2>偏好设置</h2>
+          <p class="subtitle">所有更改将自动同步保存并即时生效于当前打开的网页</p>
+        </div>
+        <div id="save-indicator" class="save-badge">已同步</div>
+      </div>
+
+      <!-- 1. Translation Engine -->
+      <section id="sec-engine" class="card">
+        <div class="card-header">
+          <div>
+            <h3>翻译引擎</h3>
+            <p>默认使用免费 Google 翻译开箱即用，也可切换 AI 大模型获得更自然的语境译文</p>
+          </div>
+          <button id="btn-test-engine" class="btn-outline" type="button">测试当前引擎</button>
+        </div>
+
+        <div id="engine-cards" class="engine-grid"></div>
+
+        <!-- OpenAI-compatible Config -->
+        <div id="panel-openai" class="sub-panel">
+          <div class="sub-header">
+            <h4>AI 大模型配置（OpenAI Chat Completions 兼容接口）</h4>
+            <div id="preset-chips" class="preset-chips"></div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field full">
+              <label for="openai-url">接口地址 (Base URL)</label>
+              <input id="openai-url" type="url" placeholder="https://api.deepseek.com/v1/chat/completions" />
+            </div>
+
+            <div class="field">
+              <label for="openai-key">API Key（本地 Ollama 可留空）</label>
+              <div class="input-with-btn">
+                <input id="openai-key" type="password" placeholder="sk-..." autocomplete="off" />
+                <button id="btn-toggle-key" type="button" class="text-btn">显示</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="openai-model">模型名称 (Model)</label>
+              <input id="openai-model" type="text" placeholder="deepseek-chat" />
+            </div>
+
+            <div class="field">
+              <label for="openai-prompt-style">译文风格预设</label>
+              <select id="openai-prompt-style">
+                <option value="natural">自然地道（推荐）</option>
+                <option value="academic">学术严谨</option>
+                <option value="concise">简洁直白</option>
+                <option value="tech">技术文档（保留专业术语）</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="concurrency">并发请求数 (<span id="concurrency-val">3</span>)</label>
+              <input id="concurrency" type="range" min="1" max="6" step="1" value="3" />
+            </div>
+
+            <div class="field full">
+              <label for="openai-custom-prompt">自定义翻译要求（可选，填写后将覆盖上方预设风格）</label>
+              <textarea id="openai-custom-prompt" rows="2" placeholder="例如：使用优雅流畅的杂志专栏中文风格，人名保留英文原文..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- DeepL Config -->
+        <div id="panel-deepl" class="sub-panel">
+          <h4>DeepL API 配置</h4>
+          <div class="form-grid">
+            <div class="field full">
+              <label for="deepl-key">DeepL API Key（自动识别 :fx 免费版与 Pro 版接口）</label>
+              <input id="deepl-key" type="password" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx:fx" autocomplete="off" />
+            </div>
+          </div>
+        </div>
+
+        <div id="test-result" class="test-result hidden"></div>
+      </section>
+
+      <!-- 2. Bilingual Styles & Live Preview -->
+      <section id="sec-style" class="card">
+        <div class="card-header">
+          <div>
+            <h3>双语排版与视觉样式</h3>
+            <p>实时预览沉浸式译文在网页正文中的视觉呈现效果</p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="opt-direction">默认翻译方向</label>
+            <select id="opt-direction">
+              <option value="auto">智能中英互译（英→中 / 中→英）</option>
+              <option value="en2zh">仅英文翻译为中文</option>
+              <option value="zh2en">仅中文翻译为英文</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="opt-mode">默认排版模式</label>
+            <select id="opt-mode">
+              <option value="bilingual">双语对照（原文 + 译文）</option>
+              <option value="only-translation">仅显示译文</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="opt-style">译文样式主题</label>
+            <select id="opt-style"></select>
+          </div>
+
+          <div class="field">
+            <label for="opt-scope">网页识别范围</label>
+            <select id="opt-scope">
+              <option value="smart">智能正文模式（自动跳过导航/页脚短标签，推荐）</option>
+              <option value="full">全页深度模式（翻译所有可读区域）</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="color-picker-row">
+          <label>主题强调色</label>
+          <div id="color-swatches" class="swatches"></div>
+          <input id="opt-accent-color" type="color" value="#3b82f6" title="自定义强调色" />
+        </div>
+
+        <!-- Live Preview Box -->
+        <div class="preview-box" id="live-preview">
+          <div class="preview-tag">实时排版预览</div>
+          <article class="preview-article">
+            <h4>How Immersive Bilingual Reading Improves Comprehension</h4>
+            <p class="preview-p">
+              <span class="preview-orig">Reading technical articles and global news in a bilingual side-by-side layout lets you grasp complex ideas effortlessly while naturally building vocabulary in context.</span>
+              <span class="preview-trans" id="preview-trans-1">以双语对照排版阅读技术文章与全球资讯，能让你轻松理解复杂观点，同时在真实语境中自然积累词汇。</span>
+            </p>
+            <p class="preview-p">
+              <span class="preview-orig">优秀的网页翻译工具应当尊重页面原本的排版美学，只在你需要时悄然呈现。</span>
+              <span class="preview-trans" id="preview-trans-2">A great web translation tool should respect the original typography of the page and appear quietly only when you need it.</span>
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3. Interaction & Shortcuts -->
+      <section id="sec-interaction" class="card">
+        <div class="card-header">
+          <div>
+            <h3>交互体验与快捷键</h3>
+            <p>自定义悬浮球、划词查译与鼠标悬停单段翻译</p>
+          </div>
+          <button id="btn-chrome-shortcuts" class="btn-outline" type="button">修改浏览器快捷键</button>
+        </div>
+
+        <div class="settings-list">
+          <label class="setting-item">
+            <div>
+              <strong>显示右侧悬浮球</strong>
+              <p>可上下拖动停靠位置，点击即可快速切换整页翻译</p>
+            </div>
+            <input id="opt-fab" type="checkbox" />
+          </label>
+
+          <label class="setting-item">
+            <div>
+              <strong>划词翻译气泡</strong>
+              <p>选中网页中的英文或中文句子时显示快捷翻译卡片，支持复制与语音朗读</p>
+            </div>
+            <input id="opt-selection" type="checkbox" />
+          </label>
+
+          <div class="setting-item">
+            <div>
+              <strong>划词触发方式</strong>
+              <p>选择划词后先显示小图标，或直接弹出翻译结果卡片</p>
+            </div>
+            <select id="opt-selection-mode" class="compact-select">
+              <option value="icon">显示「译」图标，点击后翻译</option>
+              <option value="instant">松开鼠标后直接弹出译文</option>
+            </select>
+          </div>
+
+          <div class="setting-item">
+            <div>
+              <strong>悬停单段翻译快捷键</strong>
+              <p>将鼠标停在任意段落上，轻按一次该按键即可单独翻译或收起该段落</p>
+            </div>
+            <select id="opt-hover-hotkey" class="compact-select">
+              <option value="Alt">Alt / Option（推荐）</option>
+              <option value="Control">Ctrl / Control</option>
+              <option value="Shift">Shift</option>
+              <option value="None">关闭</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Domain Rules & Maintenance -->
+      <section id="sec-domains" class="card">
+        <div class="card-header">
+          <div>
+            <h3>网站规则与缓存管理</h3>
+            <p>为常用外文站点配置自动翻译，或排除无需翻译的站点</p>
+          </div>
+        </div>
+
+        <div class="domain-columns">
+          <div class="domain-box">
+            <h4>始终自动翻译</h4>
+            <div class="domain-input-row">
+              <input id="input-always-domain" type="text" placeholder="例如 github.com" />
+              <button id="btn-add-always" type="button" class="btn-small">添加</button>
+            </div>
+            <ul id="list-always" class="domain-list"></ul>
+          </div>
+
+          <div class="domain-box">
+            <h4>永不翻译</h4>
+            <div class="domain-input-row">
+              <input id="input-never-domain" type="text" placeholder="例如 localhost" />
+              <button id="btn-add-never" type="button" class="btn-small">添加</button>
+            </div>
+            <ul id="list-never" class="domain-list"></ul>
+          </div>
+        </div>
+
+        <div class="maintenance-bar">
+          <button id="btn-clear-cache" class="btn-outline" type="button">清空翻译缓存</button>
+          <button id="btn-reset-all" class="btn-danger-outline" type="button">恢复所有默认设置</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>
